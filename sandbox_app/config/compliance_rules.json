@@ -1,0 +1,19 @@
+{
+  "organization": "CredResolve Demo NBFC",
+  "last_updated": "2026-10-15",
+  "owner": "Legal & Compliance Team",
+  "calling_window": {
+    "start_hour_ist": 8,
+    "end_hour_ist": 19,
+    "timezone": "Asia/Kolkata",
+    "policy_ref": "RBI/TRAI Fair Practices Code - Recovery Agent Calling Hours (2024)",
+    "hard_block": true,
+    "override_requires": ["legal_counsel_approval", "regulatory_exemption_doc"]
+  },
+  "dnc_policy_ref": "TRAI TCCCPR DNC Registry Mandate",
+  "dashboard_accounting_rule": {
+    "collection_statuses_counted": ["settled"],
+    "exclude_statuses": ["pending", "reversed", "failed"],
+    "reporting_timezone": "Asia/Kolkata"
+  }
+}

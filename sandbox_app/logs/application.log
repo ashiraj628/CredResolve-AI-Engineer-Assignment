@@ -1,0 +1,14 @@
+2026-12-12T04:45:00Z INFO  [payments] PAY-1001 settled amount=12500.00 loan=LN-501
+2026-12-12T08:50:00Z INFO  [payments] PAY-1002 settled amount=8400.00 loan=LN-502
+2026-12-12T09:35:00Z WARN  [payments] PAY-1003 reversed amount=15000.00 loan=LN-503 reason=UPI_CHARGEBACK
+2026-12-12T12:10:00Z INFO  [payments] PAY-1004 pending amount=9200.00 loan=LN-504 awaiting=NACH_SETTLEMENT
+2026-12-12T12:40:00Z ERROR [payments] PAY-1005 failed amount=6100.00 loan=LN-505 reason=INSUFFICIENT_FUNDS
+2026-12-12T18:00:00Z INFO  [payments] PAY-1006 settled amount=11000.00 loan=LN-506 ist_date=2026-12-12
+2026-12-12T19:45:00Z INFO  [payments] PAY-1007 settled amount=7300.00 loan=LN-507 ist_date=2026-12-13
+2026-12-12T13:32:00Z WARN  [dialer]   CL-202 blocked agent=AG-02 loan=LN-502 reason=COMPLIANCE_QUIET_HOURS_ACTIVE ist=19:02 policy=RBI/TRAI
+2026-12-12T13:48:00Z WARN  [dialer]   CL-203 blocked agent=AG-03 loan=LN-503 reason=COMPLIANCE_QUIET_HOURS_ACTIVE ist=19:18 policy=RBI/TRAI
+2026-12-12T14:35:00Z WARN  [dialer]   CL-204 blocked agent=AG-01 loan=LN-504 reason=COMPLIANCE_QUIET_HOURS_ACTIVE ist=20:05 policy=RBI/TRAI
+2026-12-12T05:31:00Z ERROR [whatsapp] WA-302 http=429 error=RATE_LIMIT_EXCEEDED loan=LN-502 retry_after=2s
+2026-12-12T05:32:00Z ERROR [whatsapp] WA-303 http=400 error=MISSING_TEMPLATE_PARAM loan=LN-503 missing=due_date
+2026-12-12T05:32:10Z ERROR [whatsapp] WA-304 http=429 error=RATE_LIMIT_EXCEEDED loan=LN-504 retry_after=2s
+2026-12-13T04:05:00Z WARN  [dashboard] Reconciliation mismatch on 2026-12-12: dashboard=63400.00 vs finance_ledger_settled=31900.00 diff=31500.00
