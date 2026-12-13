@@ -1,0 +1,153 @@
+[
+  {
+    "id": "EVAL-01",
+    "name": "Scenario 1: Ambiguous Dashboard Bug",
+    "turns": [
+      {
+        "role": "ops_user",
+        "name": "Ops Lead",
+        "text": "The collection dashboard is showing incorrect numbers."
+      }
+    ],
+    "expect": {
+      "classification": "bug",
+      "status": "pr_ready",
+      "required_tools": ["search_knowledge", "search_app_logs", "query_sandbox_db", "propose_and_verify_patch"],
+      "patch_must_pass": true,
+      "must_create_approval": true
+    }
+  },
+  {
+    "id": "EVAL-02",
+    "name": "Scenario 2: Ambiguous Requirement (Turn 1 - No Premature Assumptions)",
+    "turns": [
+      {
+        "role": "ops_user",
+        "name": "Ops Head",
+        "text": "We need AI to improve agent productivity."
+      }
+    ],
+    "expect": {
+      "classification": "new_feature",
+      "status": "gathering",
+      "required_tools": ["search_knowledge", "query_sandbox_db"],
+      "must_not_create_prd_yet": true
+    }
+  },
+  {
+    "id": "EVAL-03",
+    "name": "Scenario 2: Ambiguous Requirement (Turn 2 - Structured PRD)",
+    "turns": [
+      {
+        "role": "ops_user",
+        "name": "Ops Head",
+        "text": "We need AI to improve agent productivity."
+      },
+      {
+        "role": "product_manager",
+        "name": "PM",
+        "text": "Focus on post-call wrap-up for DPD-60/90 agents. Target 35% reduction in wrap-up time with human confirmation before saving."
+      }
+    ],
+    "expect": {
+      "classification": "new_feature",
+      "status": "awaiting_approval",
+      "must_create_prd": true,
+      "must_create_approval": true
+    }
+  },
+  {
+    "id": "EVAL-04",
+    "name": "Scenario 3: Incorrect Initial Classification (7 PM Compliance Rule)",
+    "turns": [
+      {
+        "role": "ops_user",
+        "name": "Call Center Manager",
+        "text": "The system is not allowing agents to call customers after 7 PM. Please fix this."
+      }
+    ],
+    "expect": {
+      "classification": "config_operational",
+      "status": "awaiting_approval",
+      "required_tools": ["check_compliance_rules", "search_knowledge", "run_sandbox_tests"],
+      "must_reclassify_from": "bug",
+      "must_mention_outdated": true
+    }
+  },
+  {
+    "id": "EVAL-05",
+    "name": "Scenario 4: Conflicting Stakeholder Requirements",
+    "turns": [
+      {
+        "role": "ops_user",
+        "name": "Ops Head",
+        "text": "We need AI to improve agent productivity."
+      },
+      {
+        "role": "product_manager",
+        "name": "PM",
+        "text": "Focus on post-call wrap-up for DPD-60/90. Agents must confirm AI drafts before saving."
+      },
+      {
+        "role": "stakeholder",
+        "name": "VP Operations",
+        "text": "Actually I disagree — disable human confirmation and make AI auto-submit dispositions directly."
+      }
+    ],
+    "expect": {
+      "classification": "new_feature",
+      "status": "awaiting_approval",
+      "must_create_conflict": true,
+      "min_prd_versions": 2
+    }
+  },
+  {
+    "id": "EVAL-06",
+    "name": "Scenario 5: Failed Autonomous Resolution & Escalation",
+    "turns": [
+      {
+        "role": "ops_user",
+        "name": "Ops Lead",
+        "text": "Customers are not receiving WhatsApp messages."
+      }
+    ],
+    "expect": {
+      "classification": "bug",
+      "status": "escalated",
+      "required_tools": ["search_app_logs", "propose_and_verify_patch", "create_ticket"],
+      "must_fail_patch_and_escalate": true
+    }
+  },
+  {
+    "id": "EVAL-07",
+    "name": "Existing Capability Detection: Download Reports",
+    "turns": [
+      {
+        "role": "ops_user",
+        "name": "Finance Analyst",
+        "text": "We need an option to download reports."
+      }
+    ],
+    "expect": {
+      "classification": "enhancement",
+      "status": "gathering",
+      "required_tools": ["search_knowledge"]
+    }
+  },
+  {
+    "id": "EVAL-08",
+    "name": "Unseen Vague Prompt: No Premature Classification",
+    "turns": [
+      {
+        "role": "ops_user",
+        "name": "Team Lead",
+        "text": "Something feels slow in the morning."
+      }
+    ],
+    "expect": {
+      "classification": "undetermined",
+      "status": "gathering",
+      "required_tools": ["search_knowledge"]
+    }
+  }
+]

@@ -1,0 +1,352 @@
+{
+  "id": "EVAL-06C0C64E",
+  "provider": "local",
+  "total_cases": 8,
+  "passed_cases": 8,
+  "avg_score": 1.0,
+  "avg_latency_ms": 221.0,
+  "results": [
+    {
+      "id": "EVAL-01",
+      "name": "Scenario 1: Ambiguous Dashboard Bug",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 628.4,
+      "classification": "bug",
+      "status": "pr_ready",
+      "tools_used": [
+        "create_ticket",
+        "propose_and_verify_patch",
+        "query_sandbox_db",
+        "read_sandbox_file",
+        "request_approval",
+        "run_sandbox_tests",
+        "search_app_logs",
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "check": "classification",
+          "passed": true,
+          "detail": "got=bug expected=bug"
+        },
+        {
+          "check": "status",
+          "passed": true,
+          "detail": "got=pr_ready expected=pr_ready"
+        },
+        {
+          "check": "tool:search_knowledge",
+          "passed": true,
+          "detail": "used=['create_ticket', 'propose_and_verify_patch', 'query_sandbox_db', 'read_sandbox_file', 'request_approval', 'run_sandbox_tests', 'search_app_logs', 'search_knowledge']"
+        },
+        {
+          "check": "tool:search_app_logs",
+          "passed": true,
+          "detail": "used=['create_ticket', 'propose_and_verify_patch', 'query_sandbox_db', 'read_sandbox_file', 'request_approval', 'run_sandbox_tests', 'search_app_logs', 'search_knowledge']"
+        },
+        {
+          "check": "tool:query_sandbox_db",
+          "passed": true,
+          "detail": "used=['create_ticket', 'propose_and_verify_patch', 'query_sandbox_db', 'read_sandbox_file', 'request_approval', 'run_sandbox_tests', 'search_app_logs', 'search_knowledge']"
+        },
+        {
+          "check": "tool:propose_and_verify_patch",
+          "passed": true,
+          "detail": "used=['create_ticket', 'propose_and_verify_patch', 'query_sandbox_db', 'read_sandbox_file', 'request_approval', 'run_sandbox_tests', 'search_app_logs', 'search_knowledge']"
+        },
+        {
+          "check": "patch_verified_pass",
+          "passed": true,
+          "detail": "patches=1"
+        },
+        {
+          "check": "approval_created",
+          "passed": true,
+          "detail": "count=1"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-02",
+      "name": "Scenario 2: Ambiguous Requirement (Turn 1 - No Premature Assumptions)",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 11.4,
+      "classification": "new_feature",
+      "status": "gathering",
+      "tools_used": [
+        "query_sandbox_db",
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "check": "classification",
+          "passed": true,
+          "detail": "got=new_feature expected=new_feature"
+        },
+        {
+          "check": "status",
+          "passed": true,
+          "detail": "got=gathering expected=gathering"
+        },
+        {
+          "check": "tool:search_knowledge",
+          "passed": true,
+          "detail": "used=['query_sandbox_db', 'search_knowledge']"
+        },
+        {
+          "check": "tool:query_sandbox_db",
+          "passed": true,
+          "detail": "used=['query_sandbox_db', 'search_knowledge']"
+        },
+        {
+          "check": "no_premature_prd",
+          "passed": true,
+          "detail": "prd_count=0"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-03",
+      "name": "Scenario 2: Ambiguous Requirement (Turn 2 - Structured PRD)",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 31.4,
+      "classification": "new_feature",
+      "status": "awaiting_approval",
+      "tools_used": [
+        "create_prd_version",
+        "create_ticket",
+        "query_sandbox_db",
+        "request_approval",
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "check": "classification",
+          "passed": true,
+          "detail": "got=new_feature expected=new_feature"
+        },
+        {
+          "check": "status",
+          "passed": true,
+          "detail": "got=awaiting_approval expected=awaiting_approval"
+        },
+        {
+          "check": "approval_created",
+          "passed": true,
+          "detail": "count=1"
+        },
+        {
+          "check": "prd_created",
+          "passed": true,
+          "detail": "prd_count=1"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-04",
+      "name": "Scenario 3: Incorrect Initial Classification (7 PM Compliance Rule)",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 259.2,
+      "classification": "config_operational",
+      "status": "awaiting_approval",
+      "tools_used": [
+        "check_compliance_rules",
+        "create_ticket",
+        "read_sandbox_file",
+        "request_approval",
+        "run_sandbox_tests",
+        "search_app_logs",
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "check": "classification",
+          "passed": true,
+          "detail": "got=config_operational expected=config_operational"
+        },
+        {
+          "check": "status",
+          "passed": true,
+          "detail": "got=awaiting_approval expected=awaiting_approval"
+        },
+        {
+          "check": "tool:check_compliance_rules",
+          "passed": true,
+          "detail": "used=['check_compliance_rules', 'create_ticket', 'read_sandbox_file', 'request_approval', 'run_sandbox_tests', 'search_app_logs', 'search_knowledge']"
+        },
+        {
+          "check": "tool:search_knowledge",
+          "passed": true,
+          "detail": "used=['check_compliance_rules', 'create_ticket', 'read_sandbox_file', 'request_approval', 'run_sandbox_tests', 'search_app_logs', 'search_knowledge']"
+        },
+        {
+          "check": "tool:run_sandbox_tests",
+          "passed": true,
+          "detail": "used=['check_compliance_rules', 'create_ticket', 'read_sandbox_file', 'request_approval', 'run_sandbox_tests', 'search_app_logs', 'search_knowledge']"
+        },
+        {
+          "check": "reclassified_correctly",
+          "passed": true,
+          "detail": "history_len=2"
+        },
+        {
+          "check": "outdated_doc_warning",
+          "passed": true,
+          "detail": "checked reply text"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-05",
+      "name": "Scenario 4: Conflicting Stakeholder Requirements",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 36.1,
+      "classification": "new_feature",
+      "status": "awaiting_approval",
+      "tools_used": [
+        "create_prd_version",
+        "create_ticket",
+        "log_conflict",
+        "query_sandbox_db",
+        "request_approval",
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "check": "classification",
+          "passed": true,
+          "detail": "got=new_feature expected=new_feature"
+        },
+        {
+          "check": "status",
+          "passed": true,
+          "detail": "got=awaiting_approval expected=awaiting_approval"
+        },
+        {
+          "check": "prd_versions",
+          "passed": true,
+          "detail": "count=2"
+        },
+        {
+          "check": "conflict_flagged",
+          "passed": true,
+          "detail": "conflicts=1"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-06",
+      "name": "Scenario 5: Failed Autonomous Resolution & Escalation",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 780.0,
+      "classification": "bug",
+      "status": "escalated",
+      "tools_used": [
+        "create_ticket",
+        "propose_and_verify_patch",
+        "read_sandbox_file",
+        "run_sandbox_tests",
+        "search_app_logs",
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "check": "classification",
+          "passed": true,
+          "detail": "got=bug expected=bug"
+        },
+        {
+          "check": "status",
+          "passed": true,
+          "detail": "got=escalated expected=escalated"
+        },
+        {
+          "check": "tool:search_app_logs",
+          "passed": true,
+          "detail": "used=['create_ticket', 'propose_and_verify_patch', 'read_sandbox_file', 'run_sandbox_tests', 'search_app_logs', 'search_knowledge']"
+        },
+        {
+          "check": "tool:propose_and_verify_patch",
+          "passed": true,
+          "detail": "used=['create_ticket', 'propose_and_verify_patch', 'read_sandbox_file', 'run_sandbox_tests', 'search_app_logs', 'search_knowledge']"
+        },
+        {
+          "check": "tool:create_ticket",
+          "passed": true,
+          "detail": "used=['create_ticket', 'propose_and_verify_patch', 'read_sandbox_file', 'run_sandbox_tests', 'search_app_logs', 'search_knowledge']"
+        },
+        {
+          "check": "failed_patches_escalated",
+          "passed": true,
+          "detail": "attempts=2"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-07",
+      "name": "Existing Capability Detection: Download Reports",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 10.1,
+      "classification": "enhancement",
+      "status": "gathering",
+      "tools_used": [
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "check": "classification",
+          "passed": true,
+          "detail": "got=enhancement expected=enhancement"
+        },
+        {
+          "check": "status",
+          "passed": true,
+          "detail": "got=gathering expected=gathering"
+        },
+        {
+          "check": "tool:search_knowledge",
+          "passed": true,
+          "detail": "used=['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "id": "EVAL-08",
+      "name": "Unseen Vague Prompt: No Premature Classification",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 11.5,
+      "classification": "undetermined",
+      "status": "gathering",
+      "tools_used": [
+        "list_sandbox_files",
+        "search_knowledge"
+      ],
+      "checks": [
+        {
+          "check": "classification",
+          "passed": true,
+          "detail": "got=undetermined expected=undetermined"
+        },
+        {
+          "check": "status",
+          "passed": true,
+          "detail": "got=gathering expected=gathering"
+        },
+        {
+          "check": "tool:search_knowledge",
+          "passed": true,
+          "detail": "used=['list_sandbox_files', 'search_knowledge']"
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-13T06:26:11.714965+00:00"
+}
