@@ -1,17 +1,17 @@
 {
-  "id": "EVAL-06C0C64E",
+  "id": "EVAL-3379E3AA",
   "provider": "local",
   "total_cases": 8,
   "passed_cases": 8,
   "avg_score": 1.0,
-  "avg_latency_ms": 221.0,
+  "avg_latency_ms": 192.7,
   "results": [
     {
       "id": "EVAL-01",
       "name": "Scenario 1: Ambiguous Dashboard Bug",
       "passed": true,
       "score": 1.0,
-      "latency_ms": 628.4,
+      "latency_ms": 501.1,
       "classification": "bug",
       "status": "pr_ready",
       "tools_used": [
@@ -72,7 +72,7 @@
       "name": "Scenario 2: Ambiguous Requirement (Turn 1 - No Premature Assumptions)",
       "passed": true,
       "score": 1.0,
-      "latency_ms": 11.4,
+      "latency_ms": 12.9,
       "classification": "new_feature",
       "status": "gathering",
       "tools_used": [
@@ -112,7 +112,7 @@
       "name": "Scenario 2: Ambiguous Requirement (Turn 2 - Structured PRD)",
       "passed": true,
       "score": 1.0,
-      "latency_ms": 31.4,
+      "latency_ms": 29.3,
       "classification": "new_feature",
       "status": "awaiting_approval",
       "tools_used": [
@@ -150,7 +150,7 @@
       "name": "Scenario 3: Incorrect Initial Classification (7 PM Compliance Rule)",
       "passed": true,
       "score": 1.0,
-      "latency_ms": 259.2,
+      "latency_ms": 241.1,
       "classification": "config_operational",
       "status": "awaiting_approval",
       "tools_used": [
@@ -205,7 +205,7 @@
       "name": "Scenario 4: Conflicting Stakeholder Requirements",
       "passed": true,
       "score": 1.0,
-      "latency_ms": 36.1,
+      "latency_ms": 39.4,
       "classification": "new_feature",
       "status": "awaiting_approval",
       "tools_used": [
@@ -244,7 +244,7 @@
       "name": "Scenario 5: Failed Autonomous Resolution & Escalation",
       "passed": true,
       "score": 1.0,
-      "latency_ms": 780.0,
+      "latency_ms": 692.2,
       "classification": "bug",
       "status": "escalated",
       "tools_used": [
@@ -293,7 +293,7 @@
       "name": "Existing Capability Detection: Download Reports",
       "passed": true,
       "score": 1.0,
-      "latency_ms": 10.1,
+      "latency_ms": 11.7,
       "classification": "enhancement",
       "status": "gathering",
       "tools_used": [
@@ -322,7 +322,7 @@
       "name": "Unseen Vague Prompt: No Premature Classification",
       "passed": true,
       "score": 1.0,
-      "latency_ms": 11.5,
+      "latency_ms": 14.0,
       "classification": "undetermined",
       "status": "gathering",
       "tools_used": [
@@ -348,5 +348,5 @@
       ]
     }
   ],
-  "created_at": "2026-12-13T06:26:11.714965+00:00"
+  "created_at": "2026-12-13T06:39:59.465431+00:00"
 }
